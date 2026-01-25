@@ -1,0 +1,1014 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nano Banana | Digital Architecture</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Outfit:wght@300;400;500;600;700&amp;family=Kalam:wght@300;400&amp;display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Base Configuration */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; /* Deep, True Black */
+            color: #E7E5E4; /* Stone 200 */
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Noise Texture - Refined */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.03; /* Subtler */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em; /* Tighter headings */
+        }
+
+        .font-hand {
+            font-family: 'Kalam', cursive;
+        }
+
+        /* Hand-Drawn SVG Animation Classes - Smoother */
+        .draw-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        .draw-path-fast {
+            stroke-dasharray: 500;
+            stroke-dashoffset: 500;
+            animation: draw 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.2s;
+        }
+
+        .draw-path-delayed {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: draw 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Custom Scrollbar - Minimal */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #bef264; }
+
+        /* Utilities */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -20px rgba(0,0,0,0.7);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Marquee Animation */
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-scroll-left {
+            animation: scroll-left 60s linear infinite; /* Slower */
+        }
+        
+        .animate-scroll-left:hover {
+            animation-play-state: paused;
+        }
+        /* Scroll-Triggered Drawing */
+        .path-hidden {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .path-visible {
+            animation: draw 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            opacity: 1;
+        }
+
+        /* Parallax Floating */
+        .parallax-element {
+            will-change: transform;
+            transition: transform 0.1s linear;
+        }
+    </style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-cormorant">.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }</style></head>
+<body class="antialiased selection:bg-[#bef264] selection:text-[#0C0A09]">
+    <div class="noise-overlay"></div>
+
+    <!-- Fixed Grid Lines (Spectra Inspiration) -->
+    <div class="fixed inset-0 z-0 pointer-events-none grid grid-cols-6 md:grid-cols-12 gap-4 px-6 md:px-12 w-full max-w-7xl mx-auto opacity-[0.07]">
+        <div class="border-r border-white h-full col-start-2"></div>
+        <div class="border-r border-white h-full col-start-4 hidden md:block"></div>
+        <div class="border-r border-white h-full col-start-6"></div>
+        <div class="border-r border-white h-full col-start-8 hidden md:block"></div>
+        <div class="border-r border-white h-full col-start-10"></div>
+    </div>
+
+    <!-- Navigation (Floating Island) -->
+    <nav class="fixed top-6 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none">
+        <div class="bg-[#050505]/80 backdrop-blur-xl border border-white/10 rounded-full px-2 py-2 flex items-center gap-8 shadow-2xl shadow-black/50 transition-all duration-500 hover:border-white/20 hover:bg-[#050505]/90 pointer-events-auto">
+            
+            <!-- Logo -->
+            <a href="#" class="group flex items-center gap-3 pl-2">
+                <div class="w-8 h-8 rounded-full bg-[#bef264] flex items-center justify-center text-black group-hover:rotate-12 transition-transform duration-500">
+                    <!-- Nano Banana Icon -->
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4.5 18.5C4.5 18.5 3 14 6 10C9 6 15 4 19.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M19.5 4L18 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="4.5" cy="18.5" r="1.5" fill="currentColor"/>
+                        <circle cx="12" cy="8" r="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="hidden sm:inline-block text-sm font-space-grotesk font-bold tracking-tight text-white whitespace-nowrap">Work Olive</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-1 bg-white/[0.03] rounded-full px-1 py-1 border border-white/[0.05]">
+                <a href="#services" class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-stone-400 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-300">Capabilities</a>
+                <a href="#work" class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-stone-400 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-300">Work</a>
+                <a href="#process" class="px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-stone-400 hover:text-white hover:bg-white/[0.05] rounded-full transition-all duration-300">Process</a>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex items-center pr-2">
+                <a href="#contact" class="hidden md:flex items-center gap-2 px-5 py-2 rounded-full bg-white text-black text-xs font-bold uppercase tracking-wide hover:bg-[#bef264] transition-colors duration-300">
+                    Let's Talk
+                </a>
+                <button class="md:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 text-white transition-colors">
+                    <iconify-icon icon="solar:hamburger-menu-linear" width="20"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="h-screen min-h-[800px] relative overflow-hidden flex items-center justify-center">
+        <!-- Scroll-Driven Animation Background -->
+        <div class="absolute inset-0 z-0 overflow-hidden">
+            <img id="hero-animation" src="assets/frame_000_delay-0.041s-248bab3c-60e3-4c9d-b693-8f057e373aaa.png" alt="" class="w-full h-full object-cover opacity-40 mix-blend-screen grayscale-[20%] transition-opacity duration-75 ease-linear will-change-contents">
+            <!-- Sophisticated Gradient Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#050505]/50 to-[#050505]"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050505_120%)]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+            <div class="max-w-5xl mx-auto text-center">
+                
+                <!-- Refined Tag -->
+                <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-xl mb-12 aos-init aos-animate" data-aos="fade-down">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#bef264] opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-[#bef264]"></span>
+                    </span>
+                    <span class="text-[11px] font-medium tracking-widest uppercase text-white/80">System V2.0 Available</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-[7rem] font-medium tracking-tighter text-white leading-[0.9] mb-12 aos-init aos-animate mix-blend-screen relative z-10" data-aos="fade-up">
+                    We engineer <br>
+                    <span class="relative inline-block text-white/50 italic font-serif pr-4">
+                        digital reality
+                         <!-- Hand Drawn Scribble -->
+                         <svg class="absolute -bottom-4 -right-12 w-24 h-24 text-[#bef264] opacity-80 parallax-element" data-speed="2" viewBox="0 0 100 100" fill="none">
+                            <path class="draw-path" d="M10 40 C 30 20, 80 80, 90 60" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                        </svg>
+                    </span>
+                    <br> for the future.
+                </h1>
+                
+                <div class="flex flex-col items-center gap-10 aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-xl text-stone-400 max-w-xl leading-relaxed font-light mx-auto">
+                        Bridging the gap between boutique design and enterprise scale. 
+                    </p>
+                    
+                    <div class="flex items-center gap-6 relative">
+                        <!-- Hand Drawn "Let's build!" with Arrow (Absolute Left) -->
+                        <div class="absolute -left-48 top-1/2 -translate-y-1/2 hidden lg:flex items-center gap-4 pointer-events-none group-hover:scale-105 transition-transform duration-300">
+                            <span class="font-hand text-[#bef264] text-2xl -rotate-6 transform">Let's build!</span>
+                            <svg width="60" height="40" viewBox="0 0 60 40" fill="none" class="text-[#bef264]">
+                                <path class="draw-path-fast" d="M0 25 Q 30 40, 55 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"></path>
+                                <path class="draw-path-fast" d="M45 10 L 55 15 L 50 25" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+                            </svg>
+                        </div>
+
+                        <a href="#contact" class="inline-flex items-center gap-3 px-8 py-4 rounded-full border border-[#bef264] text-[#bef264] bg-transparent hover:bg-[#bef264]/5 transition-all duration-300 shadow-[0_0_20px_-5px_rgba(190,242,100,0.3)] hover:shadow-[0_0_30px_-5px_rgba(190,242,100,0.6)] group relative z-10">
+                            <span class="font-medium text-lg">Start Your Project</span>
+                            <iconify-icon icon="solar:arrow-right-linear" width="24" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                        </a>
+                        
+                        <a href="#work" class="px-8 py-4 text-white/80 hover:text-white border-b border-white/20 hover:border-white transition-colors">
+                            View Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (Glass Bento Grid) -->
+    <section id="services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="mb-20 flex justify-between items-end">
+                <div class="max-w-xl">
+                    <span class="text-[#bef264] text-xs font-mono mb-4 block">01 // CAPABILITIES</span>
+                    <h2 class="text-3xl md:text-5xl font-light text-white tracking-tight">Full-Stack Precision.</h2>
+                </div>
+                <!-- Hand Drawn Circle Animation -->
+                <div class="hidden lg:block relative right-20 bottom-4 w-32 h-12">
+                     <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 140 60" fill="none">
+                        <path class="draw-path-delayed" d="M10 25 C 20 5, 120 5, 130 30 C 135 55, 30 60, 15 40" stroke="#bef264" stroke-width="1.5" stroke-linecap="round" fill="none"></path>
+                    </svg>
+                    <div class="text-center pt-3 text-sm text-stone-400">Everything</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative">
+                <!-- Decorative Hand Drawn squiggle background -->
+                <svg class="absolute -left-12 top-1/2 w-48 h-48 opacity-10 pointer-events-none hidden xl:block" viewBox="0 0 200 200" fill="none">
+                    <path d="M20 180 C 60 180, 80 20, 120 20 C 160 20, 180 180, 180 180" stroke="#bef264" stroke-width="2" stroke-dasharray="10 10" fill="none"></path>
+                </svg>
+
+                <!-- Card 1 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-[#bef264]/40 transition-all duration-500 group relative overflow-hidden aos-init" data-aos="fade-up">
+                    <div class="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity duration-500">
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-[#bef264] text-2xl"></iconify-icon>
+                    </div>
+                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 text-[#bef264] group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:code-circle-linear" width="28" class=""></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-white mb-3">Custom Architecture</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Tailored enterprise solutions built to scale. We architect robust backends and intuitive frontends.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-[#bef264]/40 transition-all duration-500 group relative overflow-hidden aos-init" data-aos="fade-up" data-aos-delay="100">
+                     <div class="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity duration-500">
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-[#bef264] text-2xl"></iconify-icon>
+                    </div>
+                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 text-[#bef264] group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:devices-linear" width="28"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-white mb-3">Mobile &amp; Web Apps</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Cross-platform experiences that users love. From Progressive Web Apps to native solutions.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-[#bef264]/40 transition-all duration-500 group relative overflow-hidden aos-init" data-aos="fade-up" data-aos-delay="200">
+                     <div class="absolute top-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity duration-500">
+                        <iconify-icon icon="solar:arrow-right-up-linear" class="text-[#bef264] text-2xl"></iconify-icon>
+                    </div>
+                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 text-[#bef264] group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:magic-stick-3-linear" width="28"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-white mb-3">AI Integration</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Leverage LLMs and machine learning to automate complex tasks and gain predictive insights.</p>
+                </div>
+
+                <!-- Card 4 (Span 2) -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-[#bef264]/40 transition-all duration-500 group relative overflow-hidden lg:col-span-2 flex flex-col md:flex-row items-center gap-8 aos-init" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex-1">
+                        <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 text-[#bef264]">
+                            <iconify-icon icon="solar:refresh-circle-linear" width="28"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-medium text-white mb-3">Legacy Transformation</h3>
+                        <p class="text-sm text-stone-400 leading-relaxed max-w-sm">Modernize outdated systems without downtime. We refactor and migrate your stack to modern cloud infrastructure with zero data loss.</p>
+                    </div>
+                    <!-- Hand Drawn Illustration Placeholder -->
+                    <div class="relative w-full md:w-48 h-32 opacity-80">
+                         <svg class="w-full h-full" viewBox="0 0 200 120" fill="none">
+                             <!-- Server Box -->
+                             <rect x="20" y="20" width="60" height="80" rx="4" stroke="white" stroke-width="1.5" stroke-opacity="0.3"></rect>
+                             <line x1="30" y1="40" x2="70" y2="40" stroke="white" stroke-opacity="0.3"></line>
+                             <line x1="30" y1="60" x2="70" y2="60" stroke="white" stroke-opacity="0.3"></line>
+                             
+                             <!-- Cloud -->
+                             <path d="M140 40 C 130 30, 130 10, 150 10 C 160 5, 180 20, 180 40 C 190 45, 190 70, 170 70 L 140 70 C 120 70, 120 50, 140 40" stroke="#bef264" stroke-width="1.5"></path>
+                             
+                             <!-- Hand drawn arrow connecting -->
+                             <path class="draw-path-delayed" d="M90 60 C 100 60, 110 50, 120 60" stroke="#bef264" stroke-width="1.5" stroke-dasharray="4 4"></path>
+                             <path class="draw-path-delayed" d="M115 55 L 120 60 L 115 65" stroke="#bef264" stroke-width="1.5"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-panel p-8 rounded-3xl hover:border-[#bef264]/40 transition-all duration-500 group relative overflow-hidden aos-init" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center mb-6 text-[#bef264] group-hover:scale-110 transition-transform">
+                        <iconify-icon icon="solar:shield-check-linear" width="28"></iconify-icon>
+                    </div>
+                    <h3 class="text-xl font-medium text-white mb-3">Tech Consulting</h3>
+                    <p class="text-sm text-stone-400 leading-relaxed">Strategic guidance on architecture and digital roadmapping.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Section (Spectra Style) -->
+    <section class="py-20 border-y border-white/[0.03] bg-white/[0.005] overflow-hidden relative backdrop-blur-sm">
+        <div class="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-[#050505] to-transparent z-10"></div>
+        <div class="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-[#050505] to-transparent z-10"></div>
+        
+        <div class="flex gap-20 animate-scroll-left w-max items-center opacity-40 hover:opacity-100 transition-opacity duration-500">
+             <!-- Refined Logos (Using Text for Minimalism) -->
+             <div class="text-xl font-medium text-white/80 font-serif tracking-tight">Acme <span class="text-stone-600 font-sans text-sm">Inc.</span></div>
+             <div class="text-xl font-medium text-white/80 font-sans tracking-widest uppercase text-sm">LoopScale</div>
+             <div class="text-xl font-bold text-white/80 font-mono">NUCLEUS</div>
+             <div class="text-xl font-light text-white/80 italic font-serif">GlobalTech</div>
+             <div class="text-xl font-medium text-white/80 font-sans tracking-tight">Kingpin.</div>
+             <div class="text-xl font-medium text-white/80 font-serif tracking-tight">Acme <span class="text-stone-600 font-sans text-sm">Inc.</span></div>
+             <div class="text-xl font-medium text-white/80 font-sans tracking-widest uppercase text-sm">LoopScale</div>
+             <div class="text-xl font-bold text-white/80 font-mono">NUCLEUS</div>
+             <div class="text-xl font-light text-white/80 italic font-serif">GlobalTech</div>
+             <div class="text-xl font-medium text-white/80 font-sans tracking-tight">Kingpin.</div>
+             <div class="text-xl font-medium text-white/80 font-serif tracking-tight">Acme <span class="text-stone-600 font-sans text-sm">Inc.</span></div>
+             <div class="text-xl font-medium text-white/80 font-sans tracking-widest uppercase text-sm">LoopScale</div>
+             <div class="text-xl font-bold text-white/80 font-mono">NUCLEUS</div>
+             <div class="text-xl font-light text-white/80 italic font-serif">GlobalTech</div>
+             <div class="text-xl font-medium text-white/80 font-sans tracking-tight">Kingpin.</div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="mb-24 flex items-end justify-between border-b border-white/[0.05] pb-8">
+                <div>
+                    <span class="text-[#bef264] text-[10px] font-mono mb-4 block tracking-widest uppercase">02 — Selected Works</span>
+                    <h2 class="text-4xl md:text-5xl font-light text-white tracking-tighter">Recent Deployments.</h2>
+                </div>
+                <a href="#" class="hidden md:flex items-center gap-2 text-xs text-stone-400 hover:text-white transition-colors uppercase tracking-widest">
+                    View Archive <span class="text-[#bef264]">&rarr;</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group cursor-pointer relative">
+                    <div class="aspect-[4/5] rounded-sm overflow-hidden relative mb-6">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Fintech Project" class="object-cover w-full h-full opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+                         <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium text-white mb-2 group-hover:text-[#bef264] transition-colors">Vault Banking</h3>
+                            <p class="text-xs text-stone-500 uppercase tracking-widest">Fintech / Infrastructure</p>
+                        </div>
+                        <span class="text-stone-600 text-xs group-hover:text-white transition-colors">2024</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group cursor-pointer relative md:mt-12">
+                    <div class="aspect-[4/5] rounded-sm overflow-hidden relative mb-6">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="SaaS Project" class="object-cover w-full h-full opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+                         <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium text-white mb-2 group-hover:text-[#bef264] transition-colors">FlowStream</h3>
+                            <p class="text-xs text-stone-500 uppercase tracking-widest">SaaS / Analytics</p>
+                        </div>
+                        <span class="text-stone-600 text-xs group-hover:text-white transition-colors">2023</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group cursor-pointer relative">
+                    <div class="aspect-[4/5] rounded-sm overflow-hidden relative mb-6">
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Web3 Project" class="object-cover w-full h-full opacity-60 grayscale group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+                         <div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-medium text-white mb-2 group-hover:text-[#bef264] transition-colors">BlockVault API</h3>
+                            <p class="text-xs text-stone-500 uppercase tracking-widest">Web3 / Identity</p>
+                        </div>
+                        <span class="text-stone-600 text-xs group-hover:text-white transition-colors">2024</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Trust Section (Editorial Style) -->
+    <section class="py-32 bg-[#050505] relative overflow-hidden">
+         <!-- Subtle Grain -->
+         <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none"></div>
+         
+         <div class="max-w-7xl mx-auto px-6 relative z-10">
+             <!-- Header -->
+             <div class="mb-12 md:mb-0 md:absolute md:-top-24 md:left-6">
+                 <span class="text-[#bef264] text-[10px] font-mono tracking-widest uppercase opacity-80">Metrics</span>
+             </div>
+
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-white/10">
+                 <!-- Stat 1 -->
+                 <div class="group relative py-12 lg:py-16 pr-8 border-b md:border-b-0 lg:border-r border-white/10 hover:bg-white/[0.02] transition-colors duration-500">
+                     <div class="relative z-10">
+                         <span class="text-7xl lg:text-8xl font-light text-white tracking-tighter block mb-2 group-hover:-translate-y-2 transition-transform duration-500 font-sans">95%</span>
+                         <div class="flex items-center gap-3">
+                             <div class="w-1.5 h-1.5 rounded-full bg-[#bef264] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                             <p class="text-sm text-stone-500 font-serif italic group-hover:text-white transition-colors duration-300">Client Satisfaction</p>
+                         </div>
+                     </div>
+                     <!-- Decorative Scribble -->
+                     <svg class="absolute top-10 right-10 w-16 h-16 text-[#bef264] opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none transform rotate-12" viewBox="0 0 100 100" fill="none">
+                         <path class="draw-path-fast" d="M20 20 C 50 10, 80 80, 80 80" stroke="currentColor" stroke-width="2"></path>
+                     </svg>
+                 </div>
+
+                 <!-- Stat 2 -->
+                 <div class="group relative py-12 lg:py-16 px-0 md:pl-8 lg:px-8 border-b lg:border-b-0 lg:border-r border-white/10 hover:bg-white/[0.02] transition-colors duration-500">
+                     <div class="relative z-10">
+                         <span class="text-7xl lg:text-8xl font-light text-white tracking-tighter block mb-2 group-hover:-translate-y-2 transition-transform duration-500 font-sans">4.9</span>
+                         <div class="flex items-center gap-3">
+                             <div class="w-1.5 h-1.5 rounded-full bg-[#bef264] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                             <p class="text-sm text-stone-500 font-serif italic group-hover:text-white transition-colors duration-300">Clutch Rating</p>
+                         </div>
+                     </div>
+                     <!-- Decorative Scribble -->
+                     <svg class="absolute bottom-10 right-10 w-12 h-12 text-[#bef264] opacity-0 group-hover:opacity-20 transition-opacity duration-500 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                         <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8"></circle>
+                     </svg>
+                 </div>
+
+                 <!-- Stat 3 -->
+                 <div class="group relative py-12 lg:py-16 px-0 md:pr-8 lg:px-8 border-b md:border-b-0 lg:border-r border-white/10 hover:bg-white/[0.02] transition-colors duration-500">
+                     <div class="relative z-10">
+                         <span class="text-7xl lg:text-8xl font-light text-white tracking-tighter block mb-2 group-hover:-translate-y-2 transition-transform duration-500 font-sans">100%</span>
+                         <div class="flex items-center gap-3">
+                             <div class="w-1.5 h-1.5 rounded-full bg-[#bef264] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                             <p class="text-sm text-stone-500 font-serif italic group-hover:text-white transition-colors duration-300">Delivery Rate</p>
+                         </div>
+                     </div>
+                 </div>
+
+                 <!-- Stat 4 -->
+                 <div class="group relative py-12 lg:py-16 pl-0 md:pl-8 border-white/10 hover:bg-white/[0.02] transition-colors duration-500">
+                     <div class="relative z-10">
+                         <span class="text-7xl lg:text-8xl font-light text-white tracking-tighter block mb-2 group-hover:-translate-y-2 transition-transform duration-500 font-sans">50+</span>
+                         <div class="flex items-center gap-3">
+                             <div class="w-1.5 h-1.5 rounded-full bg-[#bef264] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                             <p class="text-sm text-stone-500 font-serif italic group-hover:text-white transition-colors duration-300">Global Clients</p>
+                         </div>
+                     </div>
+                     <!-- Decorative Scribble -->
+                     <svg class="absolute top-1/2 right-4 -translate-y-1/2 w-24 h-24 text-[#bef264] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" viewBox="0 0 100 100" fill="none">
+                         <path class="draw-path-fast" d="M20 50 L80 50 M50 20 L50 80" stroke="currentColor" stroke-width="1"></path>
+                     </svg>
+                 </div>
+             </div>
+             
+             <!-- Bottom Border Line (Visual closer) -->
+             <div class="w-full h-px bg-white/10"></div>
+         </div>
+    </section>
+
+    <!-- Process Section (Vertical Timeline) -->
+    <section id="process" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+                <div class="sticky top-32 h-fit">
+                    <span class="text-[#bef264] text-[10px] font-mono mb-6 block tracking-widest uppercase">03 — Process</span>
+                    <h2 class="text-5xl md:text-7xl font-light text-white tracking-tighter leading-[0.9] mb-8">
+                        Precision <br>
+                        <span class="text-stone-600">Engineering.</span>
+                    </h2>
+                    <p class="text-lg text-stone-400 max-w-sm font-light">
+                        Our methodology is a synthesis of creative exploration and rigorous technical execution.
+                    </p>
+                </div>
+
+                <div class="space-y-24 relative">
+                    <!-- Vertical Line -->
+                    <div class="absolute left-0 top-4 bottom-4 w-px bg-gradient-to-b from-[#bef264] to-transparent opacity-20 hidden md:block"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative pl-0 md:pl-12 group">
+                        <span class="hidden md:block absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-[#bef264] ring-4 ring-black"></span>
+                        <div class="text-[#bef264] font-mono text-sm mb-4">01</div>
+                        <h3 class="text-2xl font-medium text-white mb-4">Discovery Phase</h3>
+                        <p class="text-stone-400 leading-relaxed max-w-md font-light">Deep dive into business goals and technical constraints. We map the entire ecosystem before writing a line of code.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative pl-0 md:pl-12 group">
+                        <span class="hidden md:block absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-stone-800 ring-4 ring-black group-hover:bg-[#bef264] transition-colors"></span>
+                        <div class="text-[#bef264] font-mono text-sm mb-4">02</div>
+                        <h3 class="text-2xl font-medium text-white mb-4">Architecture Blueprint</h3>
+                        <p class="text-stone-400 leading-relaxed max-w-md font-light">System design and technical roadmapping. We define the stack, data models, and API contracts.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative pl-0 md:pl-12 group">
+                        <span class="hidden md:block absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-stone-800 ring-4 ring-black group-hover:bg-[#bef264] transition-colors"></span>
+                        <div class="text-[#bef264] font-mono text-sm mb-4">03</div>
+                        <h3 class="text-2xl font-medium text-white mb-4">Agile Development</h3>
+                        <p class="text-stone-400 leading-relaxed max-w-md font-light">Rapid iteration cycles with weekly deliverables. Code is reviewed, tested, and deployed continuously.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative pl-0 md:pl-12 group">
+                        <span class="hidden md:block absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-stone-800 ring-4 ring-black group-hover:bg-[#bef264] transition-colors"></span>
+                        <div class="text-[#bef264] font-mono text-sm mb-4">04</div>
+                        <h3 class="text-2xl font-medium text-white mb-4">Scale &amp; Optimize</h3>
+                        <p class="text-stone-400 leading-relaxed max-w-md font-light">Production deployment, monitoring setup, and performance tuning for high-load scenarios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section (Redesigned) -->
+    <section id="contact" class="py-32 relative overflow-hidden bg-[#050505] flex flex-col items-center justify-center">
+        <!-- Subtle Grid Background -->
+        <div class="absolute inset-0 z-0 opacity-10 pointer-events-none" style="background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 relative z-10 w-full text-center">
+            <span class="inline-block text-[#bef264] text-xs font-mono mb-8 tracking-widest uppercase aos-init aos-animate relative" data-aos="fade-up">
+                Start Your Journey
+                <svg class="absolute -right-8 -top-4 w-6 h-6 text-[#bef264] opacity-60 parallax-element" data-speed="1.5" viewBox="0 0 50 50" fill="none">
+                    <path class="draw-path-fast" d="M25 0 L25 50 M0 25 L50 25" stroke="currentColor" stroke-width="1"></path>
+                </svg>
+            </span>
+            
+            <h2 class="text-6xl md:text-8xl font-medium tracking-tighter text-white mb-12 leading-[0.9] mix-blend-screen aos-init aos-animate relative z-10" data-aos="fade-up" data-aos-delay="100">
+                Ready to render <br>
+                <span class="text-stone-500 italic font-serif relative inline-block">
+                    your reality?
+                    <svg class="absolute -bottom-2 left-0 w-full h-4 text-[#bef264] opacity-40" viewBox="0 0 200 10" fill="none" preserveAspectRatio="none">
+                        <path class="draw-path-delayed" d="M0 5 Q 100 10, 200 5" stroke="currentColor" stroke-width="2"></path>
+                    </svg>
+                </span>
+            </h2>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+                <a href="#contact" class="group relative inline-flex items-center justify-center px-12 py-6 text-lg font-medium text-black bg-[#bef264] rounded-full overflow-hidden transition-transform hover:scale-105">
+                    <span class="relative z-10">Schedule Consultation</span>
+                    <div class="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                    <span class="absolute z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-black">Let's Talk</span>
+                </a>
+                
+                <a href="#" class="text-stone-400 hover:text-white transition-colors border-b border-transparent hover:border-white pb-1 text-sm tracking-wide uppercase">
+                    View Pricing Models
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#050505] text-stone-500 pt-32 pb-12 border-t border-white/[0.03]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-24">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <a href="#" class="inline-block mb-8 group">
+                         <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center group-hover:bg-[#bef264] transition-colors duration-300">
+                                <!-- Nano Banana Icon -->
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4.5 18.5C4.5 18.5 3 14 6 10C9 6 15 4 19.5 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M19.5 4L18 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <circle cx="4.5" cy="18.5" r="1.5" fill="currentColor"/>
+                                    <circle cx="12" cy="8" r="1" fill="currentColor"/>
+                                </svg>
+                            </div>
+                            <span class="text-2xl font-space-grotesk font-bold tracking-tight text-white">Nano Banana</span>
+                        </div>
+                    </a>
+                    <h2 class="text-3xl font-light text-white/90 max-w-md leading-tight mb-8">
+                        Crafting the digital infrastructure of tomorrow.
+                    </h2>
+                    <div class="flex gap-4">
+                         <a href="mailto:hello@nanobanana.com" class="px-6 py-3 rounded-full border border-white/10 text-white hover:bg-white hover:text-black transition-all">
+                             hello@nanobanana.com
+                         </a>
+                    </div>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="text-white font-medium mb-8 text-xs uppercase tracking-widest opacity-50">Explore</h4>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="#" class="text-stone-400 hover:text-white transition-colors">Capabilities</a></li>
+                        <li><a href="#" class="text-stone-400 hover:text-white transition-colors">Selected Work</a></li>
+                        <li><a href="#" class="text-stone-400 hover:text-white transition-colors">Methodology</a></li>
+                        <li><a href="#" class="text-stone-400 hover:text-white transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Socials -->
+                <div>
+                    <h4 class="text-white font-medium mb-8 text-xs uppercase tracking-widest opacity-50">Connect</h4>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="#" class="text-stone-400 hover:text-[#bef264] transition-colors">Twitter / X</a></li>
+                        <li><a href="#" class="text-stone-400 hover:text-[#bef264] transition-colors">LinkedIn</a></li>
+                        <li><a href="#" class="text-stone-400 hover:text-[#bef264] transition-colors">Instagram</a></li>
+                        <li><a href="#" class="text-stone-400 hover:text-[#bef264] transition-colors">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/[0.03] pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-stone-600">
+                <div class="flex gap-8 mb-4 md:mb-0">
+                    <p>© 2024 Nano Banana Inc.</p>
+                    <a href="#" class="hover:text-stone-400">Privacy Policy</a>
+                    <a href="#" class="hover:text-stone-400">Terms of Service</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-[#bef264] animate-pulse"></span>
+                    <span>All Systems Operational</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Initialize Animations -->
+    <script>
+        // Register GSAP ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero Section Scroll Animation
+        (function() {
+            const heroSection = document.getElementById('hero');
+            const heroImage = document.getElementById('hero-animation');
+            
+            if (!heroSection || !heroImage) return;
+            
+            // Generate frame paths (frame_000 to frame_191)
+            const framePaths = [];
+            const frameData = [
+                { num: 0, delay: '0.041s', uuid: '248bab3c-60e3-4c9d-b693-8f057e373aaa' },
+                { num: 1, delay: '0.042s', uuid: 'c87c4f34-c457-4abb-82b1-488ea04bc67b' },
+                { num: 2, delay: '0.042s', uuid: '807dfcdc-146e-4627-b3a0-47d445444e1a' },
+                { num: 3, delay: '0.041s', uuid: 'd80eac7a-0f9f-4b59-874a-7fd72aff6752' },
+                { num: 4, delay: '0.042s', uuid: '2f90db37-b7aa-4350-832a-755200d87644' },
+                { num: 5, delay: '0.042s', uuid: '028ea5c6-b8f6-445b-a182-ae5e1b4c554f' },
+                { num: 6, delay: '0.041s', uuid: '85cc9206-0552-4b67-9a66-3a719efe66b8' },
+                { num: 7, delay: '0.042s', uuid: '314e24ec-9ac8-40ec-acdc-3ad288bf2a43' },
+                { num: 8, delay: '0.042s', uuid: '30675714-3d00-4b66-bfa7-7538466ee4df' },
+                { num: 9, delay: '0.041s', uuid: 'f8b2eb7f-a203-4efe-aa04-acae4cee013f' },
+                { num: 10, delay: '0.042s', uuid: 'f95bdcba-ef1e-4616-ab2e-366d2df020b4' },
+                { num: 11, delay: '0.042s', uuid: 'b061c6d7-2ce9-4ffd-8aea-a881b55dbc61' },
+                { num: 12, delay: '0.041s', uuid: 'c9ef3797-0fda-47c0-8b99-6aaeaa5922e7' },
+                { num: 13, delay: '0.042s', uuid: 'a8b0ceca-cdbb-43fd-bb4f-d07e2e667052' },
+                { num: 14, delay: '0.042s', uuid: 'dc71ca9b-0935-49ab-9047-019e0e43fc20' },
+                { num: 15, delay: '0.041s', uuid: 'dc2db68c-7aff-444e-94d7-13bbb6ae7875' },
+                { num: 16, delay: '0.042s', uuid: '103b084d-e65d-4a1c-b1b3-040de6b3cec3' },
+                { num: 17, delay: '0.042s', uuid: '5e036f5b-2bdd-42c7-9b61-1064b7dba86d' },
+                { num: 18, delay: '0.041s', uuid: '137f2214-9532-4fb5-b96a-9a41613a6dd9' },
+                { num: 19, delay: '0.042s', uuid: 'be166a08-3d25-40af-93a4-7548a8c50aac' },
+                { num: 20, delay: '0.042s', uuid: 'cf41c72b-0bd8-48cb-90d7-d7cc8cddc76b' },
+                { num: 21, delay: '0.041s', uuid: 'e8d1b24a-1dbe-467d-b673-853a5f55fc58' },
+                { num: 22, delay: '0.042s', uuid: '043205d1-beea-4950-bc77-50e23b463708' },
+                { num: 23, delay: '0.042s', uuid: '57a4be19-a3ad-4301-97a0-2438a278fd9a' },
+                { num: 24, delay: '0.041s', uuid: 'f17a6331-2ff8-42d1-bee7-d0225e9643ed' },
+                { num: 25, delay: '0.042s', uuid: '8ba920b8-94de-45ad-bdf6-bdd64fb7b25a' },
+                { num: 26, delay: '0.042s', uuid: '493aae2c-fa2d-42bc-abfd-a9913bfe20d7' },
+                { num: 27, delay: '0.041s', uuid: 'd37edf90-6e25-47cb-914e-eb142b524d11' },
+                { num: 28, delay: '0.042s', uuid: 'acee4d6b-d695-45ad-8d3a-c54e3962c678' },
+                { num: 29, delay: '0.042s', uuid: 'b0059a7d-0171-4374-bf28-27c9971f8e4a' },
+                { num: 30, delay: '0.041s', uuid: '094f9f47-96db-45c0-8016-31b39d7bc28c' },
+                { num: 31, delay: '0.042s', uuid: 'd0c8a909-172e-49f6-ad02-de6fd2875dd8' },
+                { num: 32, delay: '0.042s', uuid: '4952d893-d7e6-4eba-a3ad-c351a02f794b' },
+                { num: 33, delay: '0.041s', uuid: '4939f0fc-9439-4282-b39b-9b41794d231c' },
+                { num: 34, delay: '0.042s', uuid: '6140bf85-6ede-4351-8569-3e82decf165d' },
+                { num: 35, delay: '0.042s', uuid: '68842f87-b50f-467a-bd02-03e8c2641d80' },
+                { num: 36, delay: '0.041s', uuid: '1bdb2c08-26db-47c9-aad6-6ab0d1e76b40' },
+                { num: 37, delay: '0.042s', uuid: '0a45c901-938b-45b5-a8d0-c70106fb59fb' },
+                { num: 38, delay: '0.042s', uuid: 'a9e54f39-fa62-482b-8517-973c4d4810f7' },
+                { num: 39, delay: '0.041s', uuid: 'f60d45bc-2de2-45cc-82c9-c6a1490ba2a0' },
+                { num: 40, delay: '0.042s', uuid: 'a65854e4-3225-4419-8e72-af2f86afcf1c' },
+                { num: 41, delay: '0.042s', uuid: '716fde66-3207-4131-8269-47215602c926' },
+                { num: 42, delay: '0.041s', uuid: '1bc11c12-9293-4394-a984-7721447f44b8' },
+                { num: 43, delay: '0.042s', uuid: 'e13cd930-51b1-42cd-82ce-73ace6db8df7' },
+                { num: 44, delay: '0.042s', uuid: '05438340-e070-4650-90fc-38d5bb6e3d8a' },
+                { num: 45, delay: '0.041s', uuid: '707b9fa4-29af-4e5c-8d92-45c995a6c8e2' },
+                { num: 46, delay: '0.042s', uuid: '3a73106b-5ccd-44f0-9bfc-2d4a83ce4b54' },
+                { num: 47, delay: '0.042s', uuid: '4076449f-13ba-4d57-8034-7be3518b1471' },
+                { num: 48, delay: '0.041s', uuid: '0d5a41e9-b49e-4e33-86cb-e4959e79f2a3' },
+                { num: 49, delay: '0.042s', uuid: '6642f204-27c8-4852-9e83-8476717a04cf' },
+                { num: 50, delay: '0.042s', uuid: '472f5dd4-ccb3-4527-8dc4-48f34231c1bd' },
+                { num: 51, delay: '0.041s', uuid: 'ab6d5427-002c-4e6f-8bf3-c9abd9aa5034' },
+                { num: 52, delay: '0.042s', uuid: 'ccdbd137-06a8-4f29-a3dc-dc26b79ce209' },
+                { num: 53, delay: '0.042s', uuid: 'be0f6155-6418-4ad8-a6c2-9c7f9a775d1b' },
+                { num: 54, delay: '0.041s', uuid: '16456c4a-ac5c-4ba6-9072-d8c772a12bfb' },
+                { num: 55, delay: '0.042s', uuid: 'aa13a73c-1f90-4b94-8107-19daa377d55f' },
+                { num: 56, delay: '0.042s', uuid: '9e9c5f41-b9e4-43da-b9fd-1f8e99537d67' },
+                { num: 57, delay: '0.041s', uuid: '9eda32d3-363a-4b45-8ebe-2b18cd7f04cb' },
+                { num: 58, delay: '0.042s', uuid: '9fa968b3-797a-45b7-9298-b1c3db69572d' },
+                { num: 59, delay: '0.042s', uuid: '876e766a-04fd-4a5b-8f02-dd519033a844' },
+                { num: 60, delay: '0.041s', uuid: '5944e261-3b25-43c7-91c4-d68801f6deee' },
+                { num: 61, delay: '0.042s', uuid: '0e53c866-fce5-4ede-8251-4b6e4cb0ca86' },
+                { num: 62, delay: '0.042s', uuid: '3934899a-4d81-4f37-b520-3edfc90faf6c' },
+                { num: 63, delay: '0.041s', uuid: '4c3ca41e-f716-4561-bcf5-f8de3e392386' },
+                { num: 64, delay: '0.042s', uuid: '81ce957b-0474-4bbe-b4bd-545feace2d2e' },
+                { num: 65, delay: '0.042s', uuid: '605b03cf-7796-46d1-b556-ac81c09d0b05' },
+                { num: 66, delay: '0.041s', uuid: '75868481-82e1-40fe-aff9-aaf4d06f0b28' },
+                { num: 67, delay: '0.042s', uuid: 'b9101d14-b743-44e2-a60b-2d0558e3dd66' },
+                { num: 68, delay: '0.042s', uuid: 'd3e5178c-8ca3-423d-bdd3-6aeb9d5262d6' },
+                { num: 69, delay: '0.041s', uuid: '25446586-ec20-4796-a897-a316ab8fe5c9' },
+                { num: 70, delay: '0.042s', uuid: '02a035a6-f0cd-45f8-82c4-359cba922ab7' },
+                { num: 71, delay: '0.042s', uuid: '51ab1ade-2646-4826-b600-2b125a22544b' },
+                { num: 72, delay: '0.041s', uuid: '92d138d1-d404-4e8f-a8bc-faa8fc353642' },
+                { num: 73, delay: '0.042s', uuid: '3133aeb3-5361-4e48-91b2-e119cf17d75e' },
+                { num: 74, delay: '0.042s', uuid: 'e7f66f2c-897f-4525-9417-e9b117d0e005' },
+                { num: 75, delay: '0.041s', uuid: 'd2d978b3-e6fc-4947-ae4b-60166e7689db' },
+                { num: 76, delay: '0.042s', uuid: 'dc8dc845-beeb-4fad-aeef-696d1ce85d09' },
+                { num: 77, delay: '0.042s', uuid: 'f8b9b7a8-0037-4865-833e-d15273f1b844' },
+                { num: 78, delay: '0.041s', uuid: '512c3fd8-4630-4964-80f0-0025020b0943' },
+                { num: 79, delay: '0.042s', uuid: '5b45ae8c-1f30-4ae8-98cf-75b40110cab8' },
+                { num: 80, delay: '0.042s', uuid: '7cf5c9ad-d6dc-436b-9d44-c92c18a3e304' },
+                { num: 81, delay: '0.041s', uuid: 'aebf6d46-054b-4bfb-a41b-31b51b0f1232' },
+                { num: 82, delay: '0.042s', uuid: '0a1fb738-f0f4-41bd-ab2f-050803881b6b' },
+                { num: 83, delay: '0.042s', uuid: 'fc09273a-4c85-4e3f-b96b-18b9f36ce4fe' },
+                { num: 84, delay: '0.041s', uuid: '4e3a2d94-5ee9-4236-bcf2-e9bce9dab1ca' },
+                { num: 85, delay: '0.042s', uuid: '29d480ed-0470-4700-b2bd-1985c7242356' },
+                { num: 86, delay: '0.042s', uuid: '2b4ba6c2-709c-46e3-b3a1-59ec8915d91e' },
+                { num: 87, delay: '0.041s', uuid: '68c915f5-00c8-49de-aada-29bfd3d9be6d' },
+                { num: 88, delay: '0.042s', uuid: '4cc4f4fa-9076-416f-979e-20cf32d16634' },
+                { num: 89, delay: '0.042s', uuid: 'f2812e58-03da-4aa7-90be-31116a78a67d' },
+                { num: 90, delay: '0.041s', uuid: 'f687d685-3c23-4f86-b486-2eaabb1b5dc3' },
+                { num: 91, delay: '0.042s', uuid: '3b556082-e6ff-42b1-9945-b9fe0c2ba447' },
+                { num: 92, delay: '0.042s', uuid: '56327926-399d-4ad4-9e65-47ac1c082e92' },
+                { num: 93, delay: '0.041s', uuid: '283b06dc-3321-4ee8-ac71-4a1f0b4e2536' },
+                { num: 94, delay: '0.042s', uuid: 'a79842e3-c625-43e3-a653-47593648d1af' },
+                { num: 95, delay: '0.042s', uuid: '5640ce26-6bda-4aae-be44-07b75c7d6041' },
+                { num: 96, delay: '0.041s', uuid: 'd5c70a7b-de60-437a-aeac-dd70bc29a710' },
+                { num: 97, delay: '0.042s', uuid: '6d13591e-c0e2-4ff1-8daa-c0b7f1893345' },
+                { num: 98, delay: '0.042s', uuid: 'fb1932a0-19ab-4353-a8bd-eee6e9a98a19' },
+                { num: 99, delay: '0.041s', uuid: '2736bb95-7203-4a09-8bb7-eb73b128a9a7' },
+                { num: 100, delay: '0.042s', uuid: 'a022c524-58f0-4fea-a91b-2db65e9999ea' },
+                { num: 101, delay: '0.042s', uuid: 'd8d2b7f1-64f0-4b0d-9737-696c2e46b499' },
+                { num: 102, delay: '0.041s', uuid: 'e1e02c22-e7a3-42ba-bb4c-af289343dad2' },
+                { num: 103, delay: '0.042s', uuid: '0ea6fe05-81e2-41b3-988f-4363f460c863' },
+                { num: 104, delay: '0.042s', uuid: '861497df-328a-4864-b48c-a14774f1af67' },
+                { num: 105, delay: '0.041s', uuid: '4becb695-57a6-4f3a-afba-036a906e79a3' },
+                { num: 106, delay: '0.042s', uuid: '81938354-3cbc-444d-a130-77d4fc55efe7' },
+                { num: 107, delay: '0.042s', uuid: '729a3cd8-e4fa-466e-b7ac-90e94d210c7f' },
+                { num: 108, delay: '0.041s', uuid: 'c7b3e131-e382-4970-bd93-33eb08be58cf' },
+                { num: 109, delay: '0.042s', uuid: '3aa28b4a-62d5-40b7-82a6-4cf90ba4c19e' },
+                { num: 110, delay: '0.042s', uuid: '7ab6451a-e63a-482e-bbae-e72e788efcf0' },
+                { num: 111, delay: '0.041s', uuid: '778d0f55-bc66-47d7-b29a-d95721afdf35' },
+                { num: 112, delay: '0.042s', uuid: '1a226de7-88c8-4297-afbe-351c347f7bba' },
+                { num: 113, delay: '0.042s', uuid: '703a59eb-8708-4ec7-810b-8ada89ea0e0b' },
+                { num: 114, delay: '0.041s', uuid: 'b5863d78-1065-44f3-af40-48e5b5464154' },
+                { num: 115, delay: '0.042s', uuid: '68f6188f-e092-4fdb-9d2b-886d00f397e1' },
+                { num: 116, delay: '0.042s', uuid: '010166d3-e91a-487d-8b09-0d627e90c038' },
+                { num: 117, delay: '0.041s', uuid: '91a4e2d0-ae81-497f-b16c-5d36b0d8d3aa' },
+                { num: 118, delay: '0.042s', uuid: '4ee5eb41-3467-46de-827b-21f11bd6aa10' },
+                { num: 119, delay: '0.042s', uuid: '8c02a1da-81ad-4383-9003-41f4eb83a095' },
+                { num: 120, delay: '0.041s', uuid: '1fa1f0c1-9d7c-4610-a196-27e2eb825250' },
+                { num: 121, delay: '0.042s', uuid: '57241a60-ccec-41ea-a4d9-af4d1471e7a0' },
+                { num: 122, delay: '0.042s', uuid: 'ec6f3699-b02f-4718-b559-759ceb4995b3' },
+                { num: 123, delay: '0.041s', uuid: '04354dba-a94a-4c51-aee8-d8e6aaf6c882' },
+                { num: 124, delay: '0.042s', uuid: 'b36dd64a-ea14-477f-8a54-3494881dd3f4' },
+                { num: 125, delay: '0.042s', uuid: '0d1bbf5e-81a4-4caf-b831-ab7d3c7a84fe' },
+                { num: 126, delay: '0.041s', uuid: 'f220b15d-953c-4982-81e7-2066bdf5ba26' },
+                { num: 127, delay: '0.042s', uuid: 'a8a59bac-91ee-4355-89b0-69dd0f028efc' },
+                { num: 128, delay: '0.042s', uuid: '48ce2d37-e07c-4324-9796-fed86a3ad9ce' },
+                { num: 129, delay: '0.041s', uuid: '469d76fd-0f9e-41a0-9c3d-2e89df42a53d' },
+                { num: 130, delay: '0.042s', uuid: '20a1e67c-1e90-493f-a0d2-8369b4c8e93b' },
+                { num: 131, delay: '0.042s', uuid: '5deb5c04-23d0-4bad-aafb-86a606a6f02f' },
+                { num: 132, delay: '0.041s', uuid: '6be91ee0-ff76-4024-8b51-e0894902ea67' },
+                { num: 133, delay: '0.042s', uuid: '11b58c01-f03b-4585-ba53-1c0f7b8e051a' },
+                { num: 134, delay: '0.042s', uuid: '81c91f1d-fe24-4867-a280-e530bb747545' },
+                { num: 135, delay: '0.041s', uuid: '692ba2f2-790e-49a4-bec3-8dac8df8c4b6' },
+                { num: 136, delay: '0.042s', uuid: 'a4bb8d97-0497-4e87-8598-97d42b7a839f' },
+                { num: 137, delay: '0.042s', uuid: '9300a0e5-c7d6-4d11-98dd-b07ec3a656ca' },
+                { num: 138, delay: '0.041s', uuid: '67f7bd38-7907-4060-b336-817e60e90238' },
+                { num: 139, delay: '0.042s', uuid: 'd8c04f51-27e6-48aa-a4c9-6a4a57a76459' },
+                { num: 140, delay: '0.042s', uuid: '8ef68a37-abb0-4470-a783-346336646bc8' },
+                { num: 141, delay: '0.041s', uuid: '4b57dce0-7a9f-49fa-811e-589853fc3974' },
+                { num: 142, delay: '0.042s', uuid: '3ba4d069-4da6-44d1-ad4b-cde153755d35' },
+                { num: 143, delay: '0.042s', uuid: 'd394cd16-08a3-4731-b4db-03f96adf486c' },
+                { num: 144, delay: '0.041s', uuid: 'be187ae2-4c97-4d6a-8919-5cbd0ebc9caf' },
+                { num: 145, delay: '0.042s', uuid: 'f96b5c3a-5b56-4539-a2ec-a48f74842588' },
+                { num: 146, delay: '0.042s', uuid: '19e5ba09-dc84-4bd6-82a9-2f1356cd51b1' },
+                { num: 147, delay: '0.041s', uuid: '115b96d2-70ca-4b37-bcbb-38b43211525b' },
+                { num: 148, delay: '0.042s', uuid: 'e8c564c2-121c-408e-be86-d72210adaa00' },
+                { num: 149, delay: '0.042s', uuid: 'ed9f4029-ad6b-4de3-8513-7aacc8eb3513' },
+                { num: 150, delay: '0.041s', uuid: 'f0f1aaf5-ce22-404f-b2ab-c533bd9f0d16' },
+                { num: 151, delay: '0.042s', uuid: '8b1d1afd-5299-4b55-9e2f-13de0f94deb5' },
+                { num: 152, delay: '0.042s', uuid: 'b0cfc143-ecd4-4eb3-87bd-ae6d78c8a17c' },
+                { num: 153, delay: '0.041s', uuid: 'a9f4c6f6-56f8-440a-8ab6-60c01979b234' },
+                { num: 154, delay: '0.042s', uuid: 'fb645f73-4ce9-4d53-a333-451ba52f0f8c' },
+                { num: 155, delay: '0.042s', uuid: '59aa9c91-958d-450e-b9da-1b7862cc4ea3' },
+                { num: 156, delay: '0.041s', uuid: 'c88e98ef-0f7c-4fe7-977f-335f05e8285e' },
+                { num: 157, delay: '0.042s', uuid: '23740114-f1f0-4778-948c-766fe8cc9259' },
+                { num: 158, delay: '0.042s', uuid: 'b905b86b-c48a-4472-ae41-081d36459b42' },
+                { num: 159, delay: '0.041s', uuid: '4f27b5ab-7e7c-49ca-ac49-6290a5a808bb' },
+                { num: 160, delay: '0.042s', uuid: '3a01115e-3a70-4b19-90cd-2fbbab628f76' },
+                { num: 161, delay: '0.042s', uuid: '46e4b1e1-7b94-4e69-8595-583d7dbb971f' },
+                { num: 162, delay: '0.041s', uuid: '26bfbeac-833f-416b-86ad-7ce842b28a4f' },
+                { num: 163, delay: '0.042s', uuid: '5803b562-0ce3-4002-8a87-c9594c0f3885' },
+                { num: 164, delay: '0.042s', uuid: 'e54d4dc3-0cc3-48db-a158-407d67d78926' },
+                { num: 165, delay: '0.041s', uuid: '1a329b04-6b29-4371-bbd9-261456579f1d' },
+                { num: 166, delay: '0.042s', uuid: '6d67d4d4-130c-42f7-834a-11d00f6065d8' },
+                { num: 167, delay: '0.042s', uuid: 'c95594ee-8146-474a-8189-6f75e226c668' },
+                { num: 168, delay: '0.041s', uuid: '37a5f92c-102b-4ee9-8b2c-84c25c113c23' },
+                { num: 169, delay: '0.042s', uuid: '7d063fc3-9158-4e00-b4bc-ec75fabaa47a' },
+                { num: 170, delay: '0.042s', uuid: 'ea1b0670-2d62-47d8-bd14-c11fd117460f' },
+                { num: 171, delay: '0.041s', uuid: '70f6a549-ede1-494a-9efe-244c78875879' },
+                { num: 172, delay: '0.042s', uuid: '2d167171-739c-43cc-a695-16762b3e923f' },
+                { num: 173, delay: '0.042s', uuid: '4bb4a0dc-7d47-43f2-b160-e9cd00cc8335' },
+                { num: 174, delay: '0.041s', uuid: '68ab932d-a9a2-4630-9259-6d566a0adc01' },
+                { num: 175, delay: '0.042s', uuid: '4a126188-8985-4ac8-804b-2febef473fa2' },
+                { num: 176, delay: '0.042s', uuid: '79c88873-4813-43a6-a0d1-1ab5b3d88c06' },
+                { num: 177, delay: '0.041s', uuid: '8f561e8c-d549-40da-a08b-56a4f032933f' },
+                { num: 178, delay: '0.042s', uuid: '65703e1a-fda0-404a-a071-1a657df68558' },
+                { num: 179, delay: '0.042s', uuid: 'cc2efbc9-f864-4cd3-a084-8ec542340bfb' },
+                { num: 180, delay: '0.041s', uuid: 'cad8acb5-62b3-433f-b48a-90d9391d14ce' },
+                { num: 181, delay: '0.042s', uuid: 'e06fd3c9-bb67-4d01-94a2-146dabb6a15e' },
+                { num: 182, delay: '0.042s', uuid: 'e05efaa6-20ae-44c5-b38c-6b1b15ec4899' },
+                { num: 183, delay: '0.041s', uuid: 'a0b60c63-9058-4e94-a7d7-9c3595412fd2' },
+                { num: 184, delay: '0.042s', uuid: 'f4e11804-6f2d-4138-9307-332d01920429' },
+                { num: 185, delay: '0.042s', uuid: 'dd5f8cc4-e22f-4ed6-9290-100cb810aed8' },
+                { num: 186, delay: '0.041s', uuid: 'c4af1dfb-d10a-48bf-9707-4a8604aa9d54' },
+                { num: 187, delay: '0.042s', uuid: '066d83fa-96a9-45bf-a299-183440c8e210' },
+                { num: 188, delay: '0.042s', uuid: 'f591acba-033b-4fe0-827e-680ba05f556f' },
+                { num: 189, delay: '0.041s', uuid: '8a8f98e3-3177-4eec-aba5-fcb17e9366a1' },
+                { num: 190, delay: '0.042s', uuid: '52709e31-9096-471f-b657-0fe978a79ccd' },
+                { num: 191, delay: '0.041s', uuid: 'f9b1db2c-edf7-4182-a447-32f9cf9cf5fc' }
+            ];
+            
+            // Generate frame paths
+            frameData.forEach(frame => {
+                const numStr = String(frame.num).padStart(3, '0');
+                framePaths.push(`assets/frame_${numStr}_delay-${frame.delay}-${frame.uuid}.png`);
+            });
+            
+            // Preload all images for smooth animation
+            const images = [];
+            let loadedCount = 0;
+            const totalFrames = framePaths.length;
+            let animationInitialized = false;
+            
+            // Set initial frame
+            heroImage.src = framePaths[0];
+            
+            framePaths.forEach((path, index) => {
+                const img = new Image();
+                img.onload = () => {
+                    loadedCount++;
+                    if (loadedCount === totalFrames && !animationInitialized) {
+                        animationInitialized = true;
+                        // All images loaded, start animation
+                        initScrollAnimation();
+                    }
+                };
+                img.onerror = () => {
+                    loadedCount++;
+                    if (loadedCount === totalFrames && !animationInitialized) {
+                        animationInitialized = true;
+                        initScrollAnimation();
+                    }
+                };
+                img.src = path;
+                images[index] = img;
+            });
+            
+            // Fallback: Initialize animation even if some images fail to load
+            setTimeout(() => {
+                if (!animationInitialized) {
+                    animationInitialized = true;
+                    initScrollAnimation();
+                }
+            }, 3000);
+            
+            function initScrollAnimation() {
+                let currentFrame = 0;
+                let rafId = null;
+                let targetFrame = 0;
+                
+                // Create ScrollTrigger animation
+                ScrollTrigger.create({
+                    trigger: heroSection,
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: 0.5, // Smooth scrubbing with slight delay for fluid motion
+                    onUpdate: (self) => {
+                        // Calculate frame index based on scroll progress
+                        const progress = Math.max(0, Math.min(1, self.progress)); // Clamp between 0 and 1
+                        targetFrame = Math.min(
+                            Math.floor(progress * (totalFrames - 1)),
+                            totalFrames - 1
+                        );
+                        
+                        // Use requestAnimationFrame for smooth updates
+                        if (rafId === null) {
+                            rafId = requestAnimationFrame(() => {
+                                if (targetFrame !== currentFrame) {
+                                    currentFrame = targetFrame;
+                                    heroImage.src = framePaths[currentFrame];
+                                }
+                                rafId = null;
+                            });
+                        }
+                    }
+                });
+            }
+        })();
+        
+        // AOS Init
+        AOS.init({
+            once: true,
+            offset: 50,
+            duration: 800,
+            easing: 'ease-out-cubic',
+        });
+
+        // Scroll-Triggered SVG Drawing
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const svgObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const path = entry.target;
+                    path.classList.remove('path-hidden');
+                    path.classList.add('path-visible');
+                    observer.unobserve(path); // Draw only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.draw-path, .draw-path-fast, .draw-path-delayed').forEach(path => {
+            path.classList.add('path-hidden'); // Hide initially
+            path.style.strokeDasharray = path.getTotalLength();
+            path.style.strokeDashoffset = path.getTotalLength();
+            svgObserver.observe(path);
+        });
+
+        // Subtle Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            document.querySelectorAll('.parallax-element').forEach(el => {
+                const speed = el.getAttribute('data-speed') || 1;
+                el.style.transform = `translate(${moveX * speed}px, ${moveY * speed}px)`;
+            });
+        });
+        
+        // Vertical Scroll Parallax
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.scroll-parallax').forEach(el => {
+                const speed = el.getAttribute('data-speed') || 0.5;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+
+</body></html>
